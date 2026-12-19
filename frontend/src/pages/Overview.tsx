@@ -10,7 +10,6 @@ import {
   PlusCircle,
   Search,
   ShieldAlert,
-  Sparkles,
   Siren,
 } from "lucide-react";
 import { api, type DashboardSummary, type MemoryOverview } from "../api";
@@ -50,31 +49,26 @@ export default function Overview() {
   }, []);
 
   if (error) return <ErrorBanner message={error} onRetry={load} />;
-  if (!summary) return <Loading label="Loading command center" />;
+  if (!summary) return <Loading label="Loading overview" />;
 
   return (
     <div className="space-y-6">
-      <section className="panel relative overflow-hidden p-6 sm:p-8 fade-up">
-        <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 right-24 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="relative grid gap-8 lg:grid-cols-[1.4fr_0.9fr] lg:items-center">
+      <section className="panel p-6 sm:p-8">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_0.9fr] lg:items-center">
           <div>
-            <Badge tone="cyan">
-              <Sparkles size={11} /> Hindsight-native incident response
-            </Badge>
-            <h1 className="mt-4 max-w-2xl text-3xl font-bold leading-[1.12] tracking-tight text-slate-100 sm:text-[40px]">
-              Incident response that <span className="gradient-text">remembers.</span>
+            <h1 className="max-w-2xl text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-slate-100 sm:text-[40px]">
+              Resolve incidents with lessons from past fixes.
             </h1>
             <p className="mt-4 max-w-xl text-[13.5px] leading-6 text-slate-400">
-              RecallOps retrieves verified historical incidents from Hindsight, lets Tom diagnose
-              and Jerry challenge the fix, then writes the resolved knowledge back to memory.
+              Review related incidents, capture a diagnosis and keep verified resolutions available
+              to the next on-call engineer.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
               <button className="btn btn-primary" onClick={() => navigate("/investigate")}>
                 <PlusCircle size={15} /> New investigation
               </button>
               <button className="btn btn-ghost" onClick={() => navigate("/memory")}>
-                <BrainCircuit size={15} /> Open memory intelligence
+                <BrainCircuit size={15} /> Review memory ledger
               </button>
             </div>
           </div>
@@ -98,7 +92,7 @@ export default function Overview() {
                   <div className="text-[10px] text-slate-500">recalls</div>
                 </div>
                 <div>
-                  <div className="mono text-lg font-semibold text-violet-300">{memory?.counts.reflect ?? 0}</div>
+                  <div className="mono text-lg font-semibold text-slate-500">{memory?.counts.reflect ?? 0}</div>
                   <div className="text-[10px] text-slate-500">reflects</div>
                 </div>
               </div>
@@ -127,7 +121,7 @@ export default function Overview() {
           value={`${Math.round(summary.avg_confidence * 100)}%`}
           hint="Across all investigations"
           icon={ShieldAlert}
-          tone="violet"
+          tone="cyan"
         />
       </div>
 
@@ -160,8 +154,14 @@ export default function Overview() {
                 {summary.recent_incidents.map((incident) => (
                   <tr
                     key={incident.id}
+                    tabIndex={0}
+                    role="link"
+                    aria-label={`Open ${incident.incident_code}: ${incident.title}`}
                     className="cursor-pointer"
                     onClick={() => navigate(`/incidents/${incident.id}`)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") navigate(`/incidents/${incident.id}`);
+                    }}
                   >
                     <td>
                       <div className="mono text-[11px] text-cyan-300">{incident.incident_code}</div>
@@ -255,7 +255,7 @@ export default function Overview() {
       </div>
 
       <Card className="p-5">
-        <SectionHeader title="Closed learning loop" subtitle="Hindsight is not a sidebar; it is the source of every recommendation." />
+        <SectionHeader title="How incident memory works" subtitle="A clear path from investigation to reusable operational knowledge." />
         <div className="grid gap-3 md:grid-cols-3">
           {[
             {

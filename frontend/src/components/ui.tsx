@@ -74,22 +74,22 @@ export function StatCard({
   tone?: "cyan" | "blue" | "green" | "amber" | "violet" | "red";
 }) {
   const toneClasses: Record<string, string> = {
-    cyan: "text-cyan-300 bg-cyan-400/10 border-cyan-400/20",
-    blue: "text-blue-300 bg-blue-400/10 border-blue-400/20",
-    green: "text-emerald-300 bg-emerald-400/10 border-emerald-400/20",
-    amber: "text-amber-300 bg-amber-400/10 border-amber-400/20",
-    violet: "text-violet-300 bg-violet-400/10 border-violet-400/20",
-    red: "text-red-300 bg-red-400/10 border-red-400/20",
+    cyan: "text-blue-700",
+    blue: "text-blue-700",
+    green: "text-slate-500",
+    amber: "text-slate-500",
+    violet: "text-slate-500",
+    red: "text-slate-500",
   };
   return (
-    <Card className="panel-hover p-5 fade-up">
+    <Card className="panel-hover p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">{label}</div>
           <div className="stat-value mt-2 text-slate-100">{value}</div>
           {hint ? <div className="mt-2 text-[11.5px] text-slate-500">{hint}</div> : null}
         </div>
-        <div className={`grid h-10 w-10 place-items-center rounded-xl border ${toneClasses[tone]}`}>
+        <div className={`pt-1 ${toneClasses[tone]}`}>
           <Icon size={18} strokeWidth={1.8} />
         </div>
       </div>
@@ -109,8 +109,8 @@ export function SectionHeader({
   return (
     <div className="mb-4 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-[15px] font-semibold tracking-tight text-slate-100">{title}</h2>
-        {subtitle ? <p className="mt-1 text-[12px] text-slate-500">{subtitle}</p> : null}
+        <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-slate-100">{title}</h2>
+        {subtitle ? <p className="mt-1 text-[12px] leading-5 text-slate-500">{subtitle}</p> : null}
       </div>
       {right}
     </div>
@@ -127,7 +127,7 @@ export function ConfidenceBar({ value, compact = false }: { value: number; compa
         <span className="mono font-semibold text-slate-200">{pct}%</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-        <div className={`h-full rounded-full ${color} transition-all duration-500`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full ${color} transition-all duration-150`} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
@@ -144,7 +144,7 @@ export function Loading({ label = "Loading" }: { label?: string }) {
 
 export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex items-start justify-between gap-3 rounded-xl border border-red-400/25 bg-red-400/8 px-4 py-3 text-[12px] text-red-200">
+    <div role="alert" className="flex items-start justify-between gap-3 rounded-lg border border-red-400/25 bg-red-400/8 px-4 py-3 text-[12px] text-red-200">
       <div className="flex items-start gap-2">
         <AlertTriangle size={15} className="mt-0.5 shrink-0" />
         <span>{message}</span>
@@ -171,9 +171,9 @@ export function EmptyState({
   icon?: LucideIcon;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-800 px-6 py-12 text-center">
       {Icon ? (
-        <div className="mb-3 grid h-11 w-11 place-items-center rounded-xl border border-slate-800 bg-slate-900/60 text-slate-500">
+        <div className="mb-3 text-slate-500">
           <Icon size={19} />
         </div>
       ) : null}

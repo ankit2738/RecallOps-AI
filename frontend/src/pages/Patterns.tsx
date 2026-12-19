@@ -57,7 +57,7 @@ export default function Patterns() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Recurring services" value={patterns.totals.recurring_services} hint="At least two incidents" icon={Repeat2} tone="amber" />
         <StatCard label="Services observed" value={patterns.totals.services} hint="Across all incidents" icon={GitBranch} tone="cyan" />
-        <StatCard label="Verified retains" value={patterns.memory.successful_retains} hint="Hindsight write-backs" icon={BrainCircuit} tone="violet" />
+        <StatCard label="Verified retains" value={patterns.memory.successful_retains} hint="Hindsight write-backs" icon={BrainCircuit} tone="cyan" />
         <StatCard label="Historical recalls" value={patterns.memory.successful_recalls} hint="Successful retrievals" icon={TrendingUp} tone="green" />
       </div>
 
@@ -68,22 +68,22 @@ export default function Patterns() {
             {serviceData.length ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={serviceData} margin={{ top: 8, right: 12, bottom: 4, left: -18 }}>
-                  <CartesianGrid stroke="#1c2a3a" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fill: "#8ca0b8", fontSize: 10 }} axisLine={{ stroke: "#1c2a3a" }} tickLine={false} />
+                  <CartesianGrid stroke="#e5e7eb" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: "#475569", fontSize: 10 }} axisLine={{ stroke: "#e5e7eb" }} tickLine={false} />
                   <YAxis allowDecimals={false} tick={{ fill: "#64748b", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    cursor={{ fill: "rgba(34,211,238,0.05)" }}
+                    cursor={{ fill: "#f8fafc" }}
                     contentStyle={{
-                      background: "#0d1420",
-                      border: "1px solid #26384c",
-                      borderRadius: 10,
+                      background: "#ffffff",
+                      border: "1px solid #e5e7eb",
+                      borderRadius: 8,
                       fontSize: 11,
-                      color: "#e6edf6",
+                      color: "#111827",
                     }}
                   />
                   <Bar dataKey="incidents" radius={[6, 6, 0, 0]} maxBarSize={52} isAnimationActive={false}>
                     {serviceData.map((_, index) => (
-                      <Cell key={index} fill={index === 0 ? "#22d3ee" : "#3b82f6"} />
+                      <Cell key={index} fill={index === 0 ? "#1d4ed8" : "#94a3b8"} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -100,15 +100,15 @@ export default function Patterns() {
             {comparisonData.length ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={comparisonData} margin={{ top: 8, right: 12, bottom: 4, left: -18 }}>
-                  <CartesianGrid stroke="#1c2a3a" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fill: "#8ca0b8", fontSize: 10 }} axisLine={{ stroke: "#1c2a3a" }} tickLine={false} />
+                  <CartesianGrid stroke="#e5e7eb" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: "#475569", fontSize: 10 }} axisLine={{ stroke: "#e5e7eb" }} tickLine={false} />
                   <YAxis domain={[0, 100]} tick={{ fill: "#64748b", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    contentStyle={{ background: "#0d1420", border: "1px solid #26384c", borderRadius: 10, fontSize: 11, color: "#e6edf6" }}
+                    contentStyle={{ background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 8, fontSize: 11, color: "#111827" }}
                   />
                   <Bar dataKey="confidence" radius={[6, 6, 0, 0]} maxBarSize={70} isAnimationActive={false}>
                     <Cell fill="#64748b" />
-                    <Cell fill="#22d3ee" />
+                    <Cell fill="#1d4ed8" />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>

@@ -12,7 +12,6 @@ import {
   Save,
   Search,
   ShieldQuestion,
-  Sparkles,
   Wrench,
 } from "lucide-react";
 import { api, type Incident, type Investigation } from "../api";
@@ -137,7 +136,6 @@ export default function IncidentDetail() {
       </Link>
 
       <Card className="relative overflow-hidden p-6">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-cyan-400/8 blur-3xl" />
         <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -326,7 +324,7 @@ export default function IncidentDetail() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className={`grid h-7 w-7 place-items-center rounded-lg ${run!.agent_name === "Tom" ? "bg-cyan-400/10 text-cyan-300" : "bg-violet-400/10 text-violet-300"}`}>
-                        {run!.agent_name === "Tom" ? <Sparkles size={13} /> : <ShieldQuestion size={13} />}
+                        {run!.agent_name === "Tom" ? <BrainCircuit size={13} /> : <ShieldQuestion size={13} />}
                       </div>
                       <div>
                         <div className="text-[12px] font-semibold text-slate-200">{run!.agent_name}</div>

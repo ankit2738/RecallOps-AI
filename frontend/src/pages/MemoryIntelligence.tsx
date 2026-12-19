@@ -7,7 +7,6 @@ import {
   RefreshCw,
   Search,
   Server,
-  Sparkles,
   XCircle,
 } from "lucide-react";
 import {
@@ -164,7 +163,7 @@ export default function MemoryIntelligence() {
           />
           <div className="mb-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${sync?.failed ? "bg-amber-400" : "bg-cyan-400"}`}
+              className={`h-full rounded-full transition-all duration-150 ${sync?.failed ? "bg-amber-400" : "bg-cyan-400"}`}
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -245,7 +244,7 @@ export default function MemoryIntelligence() {
           subtitle="Ask Hindsight to synthesize a runbook across memories. This operation uses the memory LLM and may be quota-limited."
           right={
             <button className="btn btn-ghost !py-2 !text-[11px]" onClick={runReflect} disabled={busy === "reflect"}>
-              {busy === "reflect" ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
+              {busy === "reflect" ? <Loader2 size={12} className="animate-spin" /> : <BrainCircuit size={12} />}
               Run reflection
             </button>
           }

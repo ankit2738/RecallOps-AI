@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BrainCircuit, Loader2, PlusCircle, Sparkles, Wand2 } from "lucide-react";
+import { BrainCircuit, Loader2, PlusCircle, RefreshCw } from "lucide-react";
 import { api } from "../api";
 import { Badge, Card, ErrorBanner, SectionHeader } from "../components/ui";
 
@@ -48,8 +48,8 @@ export default function NewInvestigation() {
       <Card className="p-6">
         <SectionHeader
           title="Investigate a new incident"
-          subtitle="Create the record, recall verified history, then let Tom diagnose and Jerry review."
-          right={<Badge tone="cyan"><Sparkles size={11} /> Hindsight-assisted</Badge>}
+          subtitle="Add the incident details, then choose whether to include prior resolutions."
+          right={<span className="text-[11px] text-slate-500">Memory is optional</span>}
         />
         {error ? <div className="mb-4"><ErrorBanner message={error} /></div> : null}
         <form onSubmit={submit} className="space-y-4">
@@ -143,7 +143,7 @@ export default function NewInvestigation() {
             onClick={() => setForm({ ...DEMO, memory: true })}
             type="button"
           >
-            <Wand2 size={13} /> Load demo incident
+            <RefreshCw size={13} /> Use example details
           </button>
         </Card>
 

@@ -7,7 +7,6 @@ import {
   Clock,
   MessageSquare,
   ShieldQuestion,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { api, type AgentStatus } from "../api";
@@ -91,7 +90,7 @@ export default function AgentCollaboration() {
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
-                <Sparkles size={20} />
+                <Bot size={20} />
               </div>
               <div>
                 <div className="text-[14px] font-semibold text-slate-100">Tom</div>

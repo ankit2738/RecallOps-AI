@@ -113,7 +113,17 @@ export default function Incidents() {
             </thead>
             <tbody>
               {filtered.map((incident) => (
-                <tr key={incident.id} className="cursor-pointer" onClick={() => navigate(`/incidents/${incident.id}`)}>
+                <tr
+                  key={incident.id}
+                  tabIndex={0}
+                  role="link"
+                  aria-label={`Open ${incident.incident_code}: ${incident.title}`}
+                  className="cursor-pointer"
+                  onClick={() => navigate(`/incidents/${incident.id}`)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") navigate(`/incidents/${incident.id}`);
+                  }}
+                >
                   <td>
                     <div className="mono text-[11px] text-cyan-300">{incident.incident_code}</div>
                     <div className="mt-0.5 max-w-[360px] truncate text-[12.5px] font-medium text-slate-200">
